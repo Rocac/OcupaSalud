@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a3545">
+  <meta name="description" content="Ocupasalud: exámenes médicos ocupacionales, vigilancia de la salud y seguridad en el trabajo para empresas.">
+  <title>Ocupasalud | Salud ocupacional para empresas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M9 12h6m-6 4h4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M4.8 12h4l2-3 2.7 6 2-3h3.8"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3m-14 0h4m8 0h4M12 16v1a4 4 0 0 0 8 0v-3"/><circle cx="20" cy="12" r="2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9.3 9.3 0 0 1-4-.9L3 21l1.2-5a8.5 8.5 0 1 1 16.8-4.5Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 18 6-6 4 4 3-3 5 5"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a href="#inicio" class="brand header-brand" aria-label="Ocupasalud, ir al inicio">
+        <img class="header-logo" src="assets/ocupasalud-logo-nuevo.png" alt="Ocupasalud" width="660" height="416">
+      </a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="#inicio" data-section="inicio">INICIO</a>
+        <a class="nav-link" href="#doctor" data-section="doctor">DR. ANTONIO ESTELA</a>
+        <a class="nav-link" href="#servicios" data-section="servicios">SERVICIOS</a>
+        <a class="nav-link" href="#nosotros" data-section="nosotros">NOSOTROS</a>
+        <a class="nav-link" href="#empresas" data-section="empresas">EMPRESAS</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" data-track>
+      <div class="hero-backdrop"></div>
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <div class="eyebrow eyebrow-light"></span> SALUD OCUPACIONAL PARA EMPRESAS</div>
+          <h1>Cuidamos a quienes hacen crecer tu empresa.</h1>
+          <p>Exámenes médicos ocupacionales, vigilancia de la salud y SST para empresas, con atención profesional y cercana.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#servicios">Conoce nuestros servicios <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn-ghost-light" data-chat-action="quote">Solicita una cotización</button>
+          </div>
+        </div>
+        <div class="hero-video-frame reveal" id="hero-video-frame">
+          <!-- Al copiar assets/video-inicio.mp4 a esta carpeta, aparecerá aquí automáticamente. -->
+          <video class="hero-player" id="hero-player" controls playsinline preload="metadata" poster="assets/Medico.png" aria-label="Video institucional de Ocupasalud">
+            <source src="assets/VideoPresentacion.mp4" type="video/mp4">
+            Tu navegador no permite reproducir este video.
+          </video>
+          <div class="hero-video-placeholder">
+            <span class="hero-video-placeholder-play" aria-hidden="true"><span class="play-triangle"></span></span>
+            <span class="hero-video-placeholder-text"><strong>Video institucional</strong><small>Próximamente</small></span>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-features">
+        <span><i><svg class="ico"><use href="#i-activity"/></svg></i> Evaluaciones ocupacionales</span>
+        <span><i><svg class="ico"><use href="#i-shield"/></svg></i> Enfoque preventivo</span>
+        <span><i><svg class="ico"><use href="#i-clock"/></svg></i> Atención cercana</span>
+        <a href="#doctor" class="hero-down" aria-label="Ir a la siguiente sección"><svg class="ico"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="vitals-line vitals-line--hero" aria-hidden="true"></div>
+    </section>
+
+    <section class="doctor-section" id="doctor" data-track>
+      <div class="doctor-doodle" aria-hidden="true"><svg viewBox="0 0 100 340"><path d="M26 0v96c0 41 48 41 48 0V0M50 117v108c0 32-35 34-35 64a18 18 0 1 0 36 0"/></svg></div>
+      <div class="container">
+        <div class="eyebrow"></span> DR. ANTONIO ESTELA</div>
+        <h2 class="section-heading doctor-heading">Conoce al doctor que está detrás de<br class="desktop-br"> nuestro compromiso con tu salud.</h2>
+        <div class="doctor-grid">
+          <div class="doctor-main-video doctor-video-frame" id="doctor-video-frame">
+            <!-- Coloca assets/VideoPresentacion.mp4 para activar el reproductor. -->
+            <video class="doctor-player" id="doctor-player" controls playsinline preload="metadata" poster="assets/Medico.png" aria-label="Video de presentación del Dr. Antonio Estela">
+              <source src="assets/VideoPresentacion.mp4" type="video/mp4">
+              Tu navegador no permite reproducir este video.
+            </video>
+            <div class="doctor-video-placeholder">
+              <span class="tag tag-top-right">PRÓXIMAMENTE</span>
+              <span class="video-play" aria-hidden="true"><span class="play-triangle"></span></span>
+              <span class="video-bottom"><strong>Conoce al Dr. Antonio Estela</strong><small>El video de presentación estará disponible próximamente</small></span>
+            </div>
+          </div>
+          <div class="doctor-portrait-photo">
+            <img src="assets/dr-antonio-estela-retrato.png" alt="Retrato ilustrativo del Dr. Antonio Estela con bata médica" width="1024" height="1536" loading="lazy">
+          </div>
+          <div class="doctor-profile">
+            <span class="profile-kicker">MÉDICO</span>
+            <h3>Dr. Antonio Estela</h3>
+            <div class="profile-rows"><div><span>Especialidad</span><em>Por confirmar</em></div><div><span>CMP</span><em>Por confirmar</em></div><div><span>Formación</span><em>Por confirmar</em></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container quote-container">
+        <div class="quote-mark">“</div>
+        <blockquote>“La salud ocupacional es una oportunidad<br class="desktop-br"> para escuchar y cuidar a las personas.”</blockquote>
+        <p>TEXTO PROVISIONAL · PENDIENTE DE VALIDACIÓN</p>
+      </div>
+    </section>
+
+    <section class="services-section" id="servicios" data-track>
+      <div class="container">
+        <div class="eyebrow"></span> SERVICIOS</div>
+        <div class="section-title-row"><h2 class="section-heading">Soluciones para cuidar la salud<br class="desktop-br"> de tu equipo.</h2><p>4 servicios para acompañar a tu empresa en la prevención y el cuidado de sus trabajadores.</p></div>
+        <div class="service-pills" aria-label="Navegar a servicios">
+          <a href="#servicio-1"><span>01</span> — Exámenes médicos ocupacionales</a>
+          <a href="#servicio-2"><span>02</span> — Vigilancia médica ocupacional</a>
+          <a href="#servicio-3"><span>03</span> — Seguridad y Salud en el Trabajo (SST)</a>
+          <a href="#servicio-4"><span>04</span> — Programas de prevención y promoción</a>
+        </div>
+        <div class="services-grid">
+          <article class="service-card" id="servicio-1">
+            <div class="service-image"><img src="assets/service-exams.jpg" alt="Evaluación médica de una trabajadora"><span class="tag tag-top-left"><svg class="ico"><use href="#i-image"/></svg> IMAGEN ILUSTRATIVA</span><strong class="service-num">01</strong></div>
+            <div class="service-body"><div class="service-heading"><span class="circle-icon"><svg class="ico"><use href="#i-clipboard"/></svg></span><h3>Exámenes médicos ocupacionales</h3></div><p>Evaluaciones médicas según las necesidades y riesgos de cada actividad laboral.</p><div class="card-actions"><button class="btn btn-dark" data-service="0">Conocer más <svg class="ico"><use href="#i-arrow"/></svg></button><button class="btn btn-outline" data-chat-action="quote">Solicitar información</button></div></div>
+          </article>
+          <article class="service-card" id="servicio-2">
+            <div class="service-image"><img src="assets/service-watch.jpg" alt="Doctor conversando con un trabajador"><span class="tag tag-top-right">PRÓXIMAMENTE</span><strong class="service-num">02</strong><button class="service-inner-play" data-video="Vigilancia médica ocupacional" aria-label="Video de vigilancia médica ocupacional, próximamente"><span class="play-triangle"></span></button></div>
+            <div class="service-body"><div class="service-heading"><span class="circle-icon"><svg class="ico"><use href="#i-activity"/></svg></span><h3>Vigilancia médica ocupacional</h3></div><p>Seguimiento de la salud de los trabajadores para la detección oportuna de riesgos.</p><div class="card-actions"><button class="btn btn-dark" data-service="1">Conocer más <svg class="ico"><use href="#i-arrow"/></svg></button><button class="btn btn-outline" data-chat-action="quote">Solicitar información</button></div></div>
+          </article>
+          <article class="service-card" id="servicio-3">
+            <div class="service-image"><img src="assets/service-sst.jpg" alt="Supervisión de seguridad ocupacional en almacén"><span class="tag tag-top-left"><svg class="ico"><use href="#i-image"/></svg> IMAGEN ILUSTRATIVA</span><strong class="service-num">03</strong></div>
+            <div class="service-body"><div class="service-heading"><span class="circle-icon"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Seguridad y Salud en el Trabajo (SST)</h3></div><p>Orientación para promover entornos de trabajo más seguros y prevenir riesgos laborales.</p><div class="card-actions"><button class="btn btn-dark" data-service="2">Conocer más <svg class="ico"><use href="#i-arrow"/></svg></button><button class="btn btn-outline" data-chat-action="quote">Solicitar información</button></div></div>
+          </article>
+          <article class="service-card" id="servicio-4">
+            <div class="service-image"><img src="assets/service-programs.jpg" alt="Profesional de salud presentando una charla de prevención"><span class="tag tag-top-right">PRÓXIMAMENTE</span><strong class="service-num">04</strong><button class="service-inner-play" data-video="Programas de prevención y promoción de la salud" aria-label="Video sobre programas de prevención, próximamente"><span class="play-triangle"></span></button></div>
+            <div class="service-body"><div class="service-heading"><span class="circle-icon"><svg class="ico"><use href="#i-heart"/></svg></span><h3>Programas de prevención y promoción de la salud</h3></div><p>Actividades de educación y sensibilización para fomentar el bienestar de tu equipo.</p><div class="card-actions"><button class="btn btn-dark" data-service="3">Conocer más <svg class="ico"><use href="#i-arrow"/></svg></button><button class="btn btn-outline" data-chat-action="quote">Solicitar información</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="nosotros" data-track>
+      <div class="container">
+        <div class="about-intro"><div class="eyebrow eyebrow-light"></span> NOSOTROS</div><h2 class="section-heading">Más que evaluaciones, personas<br class="desktop-br"> cuidando personas.</h2><p>Creemos que la salud de los trabajadores es la base de organizaciones más seguras y humanas.</p></div>
+        <div class="timeline" id="about-timeline">
+          <div class="timeline-progress" aria-hidden="true"><span class="timeline-progress-glow"></span></div>
+          <div class="timeline-row"><div class="timeline-copy left"><span class="timeline-eyebrow">01 · OCUPASALUD</span><h3>Quiénes somos</h3><p>Un equipo de salud ocupacional en Ate, Lima, dedicado al cuidado de los trabajadores.</p><small>TEXTO PROVISIONAL</small></div><span class="timeline-dot">1</span><div class="timeline-media"><img src="assets/about-team.jpg" alt="Atención a un trabajador en Ocupasalud"><span class="tag tag-top-left"><svg class="ico"><use href="#i-image"/></svg> IMAGEN ILUSTRATIVA</span></div></div>
+          <div class="timeline-row reverse"><div class="timeline-media"><img src="assets/service-watch.jpg" alt="Profesionales médicos de salud ocupacional"><span class="tag tag-top-left"><svg class="ico"><use href="#i-image"/></svg> IMAGEN ILUSTRATIVA</span></div><span class="timeline-dot">2</span><div class="timeline-copy"><span class="timeline-eyebrow">02 · OCUPASALUD</span><h3>Qué hacemos</h3><p>Evaluamos, acompañamos y orientamos a las empresas en la salud de su equipo.</p><small>TEXTO PROVISIONAL</small></div></div>
+          <div class="timeline-row"><div class="timeline-copy left"><span class="timeline-eyebrow">03 · OCUPASALUD</span><h3>Cómo trabajamos</h3><p>Con escucha, claridad en cada resultado y un trato cercano con cada persona.</p><small>TEXTO PROVISIONAL</small></div><span class="timeline-dot">3</span><div class="timeline-media"><img src="assets/about-care.jpg" alt="Profesional de salud realizando una toma de muestra"><span class="tag tag-top-left"><svg class="ico"><use href="#i-image"/></svg> IMAGEN ILUSTRATIVA</span></div></div>
+          <div class="timeline-row reverse"><button class="timeline-media timeline-video" data-video="Cómo trabajamos" aria-label="Video cómo trabajamos, próximamente"><img src="assets/hero-video.jpg" alt="Equipo trabajando en salud ocupacional"><span class="tag tag-top-right">PRÓXIMAMENTE</span><span class="video-play"><span class="play-triangle"></span></span><span class="video-bottom"><strong>Video: cómo trabajamos</strong><small>Presentación institucional · próximamente</small></span></button><span class="timeline-dot">4</span><div class="timeline-copy"><span class="timeline-eyebrow">04 · OCUPASALUD</span><h3>Nuestro compromiso</h3><p>Contribuir a lugares de trabajo más seguros y saludables.</p><small>TEXTO PROVISIONAL</small></div></div>
+        </div>
+        <div class="identity-block"><div class="eyebrow eyebrow-light"></span> IDENTIDAD INSTITUCIONAL</div><p>Información institucional pendiente de validación por OCUPASALUD.</p><div class="identity-grid"><article class="identity-card"><span class="id-icon"><svg class="ico"><use href="#i-activity"/></svg></span><h3>Misión</h3><em>Pendiente de validación oficial</em></article><article class="identity-card"><span class="id-icon"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Visión</h3><em>Pendiente de validación oficial</em></article><article class="identity-card identity-highlight"><span class="id-icon"><svg class="ico"><use href="#i-heart"/></svg></span><h3>Valores</h3><em>Pendiente de validación oficial</em></article></div></div>
+      </div>
+    </section>
+
+    <section class="companies-section" id="empresas" data-track>
+      <div class="container companies-inner">
+        <div class="eyebrow"></span> EMPRESAS QUE CONFÍAN EN NOSOTROS</div>
+        <div class="company-marquee" role="region" aria-label="Logotipos de empresas, desplazándose de derecha a izquierda" tabindex="0">
+          <div class="company-track" id="company-track">
+            <div class="company-set">
+              <div class="company-logo"><img src="assets/empresas/empresa-01.svg" alt="Espacio para el logotipo de la empresa 1"></div>
+              <div class="company-logo"><img src="assets/empresas/empresa-02.svg" alt="Espacio para el logotipo de la empresa 2"></div>
+              <div class="company-logo"><img src="assets/empresas/empresa-03.svg" alt="Espacio para el logotipo de la empresa 3"></div>
+              <div class="company-logo"><img src="assets/empresas/empresa-04.svg" alt="Espacio para el logotipo de la empresa 4"></div>
+              <div class="company-logo"><img src="assets/empresas/empresa-05.svg" alt="Espacio para el logotipo de la empresa 5"></div>
+              <div class="company-logo"><img src="assets/empresas/empresa-06.svg" alt="Espacio para el logotipo de la empresa 6"></div>
+            </div>
+          </div>
+        </div>
+        <p class="companies-note">Espacios de ejemplo para los logotipos oficiales de las empresas.</p>
+      </div>
+    </section>
+
+    <section class="care-showcase" aria-labelledby="care-showcase-title">
+      <div class="care-arc" id="care-arc" aria-hidden="true">
+        <div class="care-arc-card"><img src="assets/service-exams.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/about-team.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/about-care.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/service-watch.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/about-care.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/service-sst.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/service-programs.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/service-exams.jpg" alt=""></div>
+        <div class="care-arc-card"><img src="assets/about-team.jpg" alt=""></div>
+      </div>
+      <div class="container care-showcase-content">
+        <span class="care-showcase-label">SALUD OCUPACIONAL · OCUPASALUD</span>
+        <h2 id="care-showcase-title">Cuidamos la salud de<br>quienes hacen<br>crecer tu empresa</h2>
+        <button class="care-showcase-contact" data-contact-whatsapp>Contáctanos <span><svg class="ico"><use href="#i-arrow"/></svg></span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-ecg vitals-line vitals-line--footer" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a href="#inicio" class="brand footer-brand" aria-label="Ocupasalud, volver al inicio">
+          <img class="footer-logo" src="assets/ocupasalud-logo-nuevo.png" alt="Ocupasalud" width="660" height="416" loading="lazy">
+        </a>
+        <p>Salud Ocupacional San Lucas E.I.R.L. Salud ocupacional para empresas, con atención profesional, cercana y enfocada en la prevención.</p>
+      </div>
+      <div>
+        <h4>NAVEGACIÓN</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#doctor">Dr. Antonio Estela</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#empresas">Empresas</a>
+      </div>
+      <div>
+        <h4>SERVICIOS</h4>
+        <a href="#servicio-1">Exámenes médicos ocupacionales</a>
+        <a href="#servicio-2">Vigilancia médica ocupacional</a>
+        <a href="#servicio-3">Seguridad y Salud en el Trabajo (SST)</a>
+        <a href="#servicio-4">Programas de prevención y promoción de la salud</a>
+      </div>
+    </div>
+    <div class="container footer-privacy"><strong>Política de privacidad y tratamiento de datos personales</strong><p>Este sitio ya no recibe consultas mediante formulario. El aviso oficial sobre el tratamiento de datos personales queda pendiente de publicación y validación por OCUPASALUD.</p></div>
+    <div class="container footer-bottom"><span>© 2026 OCUPASALUD — Salud Ocupacional San Lucas E.I.R.L. · Todos los derechos reservados.</span><span>Calle Pisac 113, Ate, Lima</span></div>
+  </footer>
+
+  <div class="assistant" id="assistant"><div class="assistant-panel" id="assistant-panel" role="dialog" aria-label="Asistente Ocu" aria-hidden="true"><div class="assistant-header"><span class="assistant-avatar"><svg class="ico"><use href="#i-stethoscope"/></svg></span><div><strong>Ocu</strong><small>Asistente de navegación</small></div><div class="assistant-controls"><button id="assistant-minimize" aria-label="Minimizar asistente">−</button><button id="assistant-close" aria-label="Cerrar asistente"><svg class="ico"><use href="#i-x"/></svg></button></div></div><div class="assistant-content"><div class="assistant-message" id="assistant-message">¿Qué te gustaría hacer? Te llevo directo.</div><div class="assistant-options"><button data-assistant="services"><svg class="ico"><use href="#i-stethoscope"/></svg> Conocer servicios</button><button data-assistant="quote"><svg class="ico"><use href="#i-clipboard"/></svg> Solicitar cotización</button><button data-assistant="whatsapp"><svg class="ico"><use href="#i-message"/></svg> Hablar por WhatsApp</button><button data-assistant="location"><svg class="ico"><use href="#i-map"/></svg> Ver ubicación</button><button data-assistant="doctor"><svg class="ico"><use href="#i-user"/></svg> Conocer al Dr. Antonio</button></div><p class="assistant-disclaimer">Opciones predefinidas · no es un chat con IA ni un agente humano</p></div></div><button class="assistant-launcher" id="assistant-launcher" aria-label="Abrir asistente de navegación" aria-expanded="false"><svg class="ico"><use href="#i-stethoscope"/></svg></button></div>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><div class="modal-window" id="modal-window" role="dialog" aria-modal="true" aria-label="Detalle de servicio"><button class="modal-close" id="modal-close" aria-label="Cerrar ventana"><svg class="ico"><use href="#i-x"/></svg></button><div id="modal-content"></div></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

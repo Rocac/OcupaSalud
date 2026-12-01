@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90">
+  <path d="M44 14 71 30v30L44 76 17 60V30Z" fill="#e5f3f6"/>
+  <path d="M44 28 59 36v18L44 63 29 54V36Z" fill="none" stroke="#168cbb" stroke-width="3.5"/>
+  <path d="m29 36 15 9 15-9M44 45v18" fill="none" stroke="#168cbb" stroke-width="2.4"/>
+  <text x="82" y="43" fill="#174657" font-family="Arial,sans-serif" font-size="19" font-weight="700">LOGO 03</text>
+  <text x="83" y="61" fill="#7b9aa4" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.1">REEMPLAZABLE</text>
+</svg>
