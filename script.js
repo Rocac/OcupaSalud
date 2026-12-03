@@ -183,17 +183,30 @@ document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener(
   setTimeout(updateScrollUI,300);
 }));
 
+
 function serviceMarkup(number) {
   const service = services[number];
-  return `<img class="modal-photo" src="${service.image}" alt="${service.title}">
-    <div class="modal-body"><div class="modal-kicker">${String(number+1).padStart(2,'0')} — Servicio</div>
-      <h2>${service.title}</h2><p class="modal-description">${service.description}</p>
+
+  const imagen = document.querySelector(
+    `#servicio-${number + 1} .service-image img`
+  )?.getAttribute('src') || service.image;
+
+  return `<img class="modal-photo" src="${imagen}" alt="${service.title}" style="object-position: center ${[25, 25, 65, 50][number]}% !important;">
+    <div class="modal-body">
+      <div class="modal-kicker">${String(number+1).padStart(2,'0')} — Servicio</div>
+      <h2>${service.title}</h2>
+      <p class="modal-description">${service.description}</p>
       <h3 class="modal-benefit-title">BENEFICIOS</h3>
-      <div class="modal-benefits">${service.benefits.map(benefit=>`<div><svg class="ico"><use href="#i-check"/></svg><span>${benefit}</span></div>`).join('')}</div>
+      <div class="modal-benefits">
+        ${service.benefits.map(benefit=>`<div><svg class="ico"><use href="#i-check"/></svg><span>${benefit}</span></div>`).join('')}
+      </div>
       <p class="modal-note">Evaluaciones y actividades incluidas: información detallada pendiente de confirmación por OCUPASALUD.</p>
-      <div class="modal-actions"><button class="btn btn-primary" data-modal-quote>Solicitar información <svg class="ico"><use href="#i-arrow"/></svg></button><button class="btn btn-whatsapp" data-modal-whatsapp><svg class="ico"><use href="#i-message"/></svg> WhatsApp</button></div>
+      <div class="modal-actions">
+        <button class="btn btn-whatsapp" data-modal-whatsapp><svg class="ico"><use href="#i-message"/></svg> WhatsApp</button>
+      </div>
     </div>`;
 }
+
 
 function videoMarkup(label) {
   return `<div class="modal-video-placeholder"><span class="circle-icon"><svg class="ico"><use href="#i-stethoscope"/></svg></span><h2>${label}</h2><p>El video estará disponible próximamente. Mientras tanto, puedes conocer los servicios de OCUPASALUD en esta página.</p><button class="btn btn-primary" data-modal-services>Conocer servicios <svg class="ico"><use href="#i-arrow"/></svg></button></div>`;
@@ -296,3 +309,253 @@ document.addEventListener('keydown', event => {
     else if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first.focus();}
   }
 });
+
+/* ======================================
+   CARRUSEL DE TESTIMONIOS
+====================================== */
+
+(function () {
+
+    function iniciarTestimonios() {
+
+        const section = document.querySelector("#testimonios");
+        if (!section || section.dataset.ready) return;
+
+        section.dataset.ready = "true";
+
+        const track = section.querySelector(".testimonios-track");
+        const prev = section.querySelector(".test-prev");
+        const next = section.querySelector(".test-next");
+        const dots = section.querySelector(".testimonios-dots");
+        const auto = section.querySelector(".test-auto");
+
+        const originales = Array.from(track.children);
+        const total = originales.length;
+
+        if (!total) return;
+
+        // Duplicar tarjetas para crear un carrusel infinito.
+        const antes = document.createDocumentFragment();
+        const despues = document.createDocumentFragment();
+
+        originales.forEach(card => {
+            antes.appendChild(card.cloneNode(true));
+            despues.appendChild(card.cloneNode(true));
+        });
+
+        track.prepend(antes);
+        track.append(despues);
+
+        const videos = Array.from(track.querySelectorAll("video"));
+
+        let activo = 0;
+        let hover = false;
+        let tocando = false;
+        let pausado = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        let temporizador;
+
+        function paso() {
+            return track.children[1].offsetLeft
+                - track.children[0].offsetLeft;
+        }
+
+        function ciclo() {
+            return paso() * total;
+        }
+
+        function reproduciendo() {
+            return videos.some(video => !video.paused && !video.ended);
+        }
+
+        // Crear indicadores inferiores.
+
+        originales.forEach((card, i) => {
+            const dot = document.createElement("button");
+
+            dot.type = "button";
+            dot.setAttribute("aria-label", "Ir al video " + (i + 1));
+
+            dot.addEventListener("click", () => {
+                videos.forEach(video => video.pause());
+
+                track.scrollTo({
+                    left: ciclo() + paso() * i,
+                    behavior: "smooth"
+                });
+            });
+
+            dots.appendChild(dot);
+        });
+
+        function actualizarDots() {
+            if (!paso()) return;
+
+            const posicion = Math.round(track.scrollLeft / paso());
+
+            activo = ((posicion % total) + total) % total;
+
+            Array.from(dots.children).forEach((dot, i) => {
+                dot.classList.toggle("active", i === activo);
+                dot.setAttribute("aria-current",
+                    i === activo ? "true" : "false");
+            });
+        }
+
+        // Reiniciar el recorrido sin cortes visibles.
+
+        function normalizar() {
+            if (reproduciendo() || tocando) return;
+
+            const ancho = ciclo();
+
+            if (!ancho) return;
+
+            if (track.scrollLeft < ancho - 1) {
+                track.scrollLeft += ancho;
+            } else if (track.scrollLeft >= ancho * 2 - 1) {
+                track.scrollLeft -= ancho;
+            }
+
+            actualizarDots();
+        }
+
+        function mover(direccion) {
+            track.scrollBy({
+                left: paso() * direccion,
+                behavior: "smooth"
+            });
+        }
+
+        prev.addEventListener("click", () => {
+            videos.forEach(video => video.pause());
+            mover(-1);
+        });
+
+        next.addEventListener("click", () => {
+            videos.forEach(video => video.pause());
+            mover(1);
+        });
+
+        track.addEventListener("scroll", () => {
+            actualizarDots();
+            clearTimeout(temporizador);
+            temporizador = setTimeout(normalizar, 180);
+        });
+
+        // Pausar el movimiento al interactuar.
+
+        section.addEventListener("pointerenter", e => {
+            if (e.pointerType === "mouse") hover = true;
+        });
+
+        section.addEventListener("pointerleave", () => {
+            hover = false;
+        });
+
+        track.addEventListener("touchstart", () => {
+            tocando = true;
+        }, { passive: true });
+
+        track.addEventListener("touchend", () => {
+            tocando = false;
+        });
+
+        track.addEventListener("touchcancel", () => {
+            tocando = false;
+        });
+
+        // Reproducción de cada video.
+
+        videos.forEach(video => {
+
+            const contenedor = video.closest(".testimonio-video");
+            const boton = contenedor.querySelector(".test-play");
+
+            video.controls = false;
+
+            boton.addEventListener("click", async () => {
+
+                videos.forEach(otro => {
+                    if (otro !== video) otro.pause();
+                });
+
+                video.controls = true;
+
+                try {
+                    await video.play();
+                    contenedor.classList.add("is-started");
+                } catch (error) {
+                    video.controls = false;
+                    boton.title = "Comprueba el archivo MP4 en assets";
+                }
+            });
+
+            video.addEventListener("play", () => {
+                contenedor.classList.add("is-started");
+
+                videos.forEach(otro => {
+                    if (otro !== video) otro.pause();
+                });
+            });
+
+            video.addEventListener("ended", () => {
+                contenedor.classList.remove("is-started");
+                video.controls = false;
+                normalizar();
+            });
+        });
+
+        // Botón para pausar el carrusel manualmente.
+
+        function actualizarAuto() {
+            auto.textContent = pausado ? "▶" : "Ⅱ";
+
+            auto.setAttribute("aria-label",
+                pausado
+                    ? "Activar movimiento automático"
+                    : "Pausar movimiento automático"
+            );
+        }
+
+        auto.addEventListener("click", () => {
+            pausado = !pausado;
+            actualizarAuto();
+        });
+
+        // Movimiento de izquierda a derecha.
+
+        setInterval(() => {
+            if (!pausado && !hover && !tocando
+                && !reproduciendo() && !document.hidden
+                && !section.contains(document.activeElement)) {
+
+                mover(-1);
+
+            }
+        }, 4000);
+
+        section.classList.add("js-ready");
+
+        // Posición inicial del carrusel.
+
+        requestAnimationFrame(() => {
+            track.scrollLeft = ciclo();
+            actualizarDots();
+            actualizarAuto();
+        });
+
+        window.addEventListener("resize", () => {
+            track.scrollLeft = ciclo() + activo * paso();
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciarTestimonios);
+    } else {
+        iniciarTestimonios();
+    }
+
+})();
