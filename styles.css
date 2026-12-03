@@ -464,3 +464,22 @@ body.modal-open{overflow:hidden}
 #servicio-4 .service-image img {
     object-position: center 50% !important;
 }
+
+.testimonio-info {
+    padding: 20px 6px 12px;
+}
+
+.testimonio-info h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #09354b;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.testimonio-info p {
+    font-size: 17px;
+    color: #607d8b;
+    line-height: 1.5;
+    margin: 0;
+}
