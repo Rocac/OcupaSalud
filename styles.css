@@ -465,21 +465,793 @@ body.modal-open{overflow:hidden}
     object-position: center 50% !important;
 }
 
-.testimonio-info {
-    padding: 20px 6px 12px;
+/* ==========================================
+   CARRUSEL DE SERVICIOS - OCUPASALUD
+========================================== */
+
+.services-section {
+    background: #f4f8f9;
 }
 
-.testimonio-info h3 {
-    font-size: 22px;
-    font-weight: 700;
-    color: #09354b;
-    line-height: 1.4;
-    margin: 0 0 10px;
+/* Estructura principal del carrusel */
+
+.services-carousel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 16px;
 }
 
-.testimonio-info p {
-    font-size: 17px;
-    color: #607d8b;
-    line-height: 1.5;
+.services-viewport {
+    overflow: hidden;
+    min-width: 0;
+    padding: 12px 4px 30px;
+    touch-action: pan-y pinch-zoom;
+}
+
+/* Fila horizontal de tarjetas */
+
+.services-carousel .services-grid {
+    --visible: 3;
+
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
     margin: 0;
+}
+
+/* Tarjetas */
+
+.services-carousel .service-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5edef;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(10, 53, 69, 0.09);
+    transition: box-shadow 0.3s ease;
+}
+
+.services-carousel .service-card:hover {
+    transform: none;
+    box-shadow: 0 12px 24px rgba(10, 53, 69, 0.15);
+}
+
+/* Imagen superior */
+
+.services-carousel .service-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.services-carousel .service-image img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    transition: transform 0.5s ease;
+}
+
+.services-carousel .service-card:hover img {
+    transform: scale(1.04);
+}
+
+.services-carousel .service-num {
+    font-size: 42px;
+    bottom: 12px;
+    left: 16px;
+}
+
+/* Contenido de cada tarjeta */
+
+.services-carousel .service-body {
+    padding: 25px 23px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.services-carousel .service-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.services-carousel .circle-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.services-carousel .service-heading h3 {
+    font-size: clamp(18px, 1.5vw, 23px);
+    font-weight: 800;
+    line-height: 1.3;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0a3545;
+}
+
+/* Descripción */
+
+.services-carousel .service-body > p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #64747e;
+    min-height: 0;
+    margin: 14px 0 25px;
+}
+
+/* Botones alineados */
+
+.services-carousel .card-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.services-carousel .card-actions .btn {
+    background: #118bc0;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    min-height: 46px;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.services-carousel .card-actions .btn:hover {
+    background: #0a3545;
+    transform: translateY(-2px);
+}
+
+/* Flechas laterales */
+
+.services-arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #dce8ea;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0a3545;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(10, 53, 69, 0.08);
+    transition: all 0.25s ease;
+}
+
+.services-arrow:hover {
+    background: #118bc0;
+    color: #ffffff;
+    border-color: #118bc0;
+}
+
+/* Control de movimiento automático */
+
+.services-carousel-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.services-autoplay {
+    background: transparent;
+    border: none;
+    color: #64747e;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+.services-autoplay:hover {
+    color: #118bc0;
+}
+
+.services-carousel button:focus-visible,
+.services-autoplay:focus-visible {
+    outline: 2px solid #118bc0;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1020px) {
+
+    .services-carousel .services-grid {
+        --visible: 2;
+        gap: 20px;
+    }
+
+    .services-carousel .service-card {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .services-carousel {
+        gap: 10px;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .services-carousel {
+        grid-template-columns: 28px minmax(0, 1fr) 28px;
+        gap: 5px;
+    }
+
+    .services-carousel .services-grid {
+        --visible: 1;
+        gap: 16px;
+    }
+
+    .services-carousel .service-card {
+        flex-basis: 100%;
+        border-radius: 18px;
+    }
+
+    .services-arrow {
+        width: 28px;
+        height: 36px;
+        font-size: 25px;
+        border-radius: 12px;
+    }
+
+    .services-carousel .service-body {
+        padding: 22px 15px 25px;
+    }
+
+    .services-carousel .service-heading h3 {
+        font-size: 19px;
+        min-height: 0;
+    }
+
+    .services-carousel .service-body > p {
+        font-size: 14px;
+    }
+
+    .services-carousel .service-num {
+        font-size: 35px;
+    }
+
+    .services-carousel .card-actions .btn {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services-carousel * {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   NOSOTROS - QUÉ HACEMOS
+========================================= */
+
+/* Fotografía */
+
+#nosotros .timeline-row--que-hacemos .timeline-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Contenido */
+
+#nosotros .timeline-row--que-hacemos .timeline-copy {
+    padding: 0 0 0 15px;
+    min-width: 0;
+}
+
+#nosotros .timeline-row--que-hacemos .timeline-copy h3 {
+    margin: 12px 0 14px;
+}
+
+#nosotros .timeline-row--que-hacemos .timeline-copy > p {
+    margin: 0 0 18px;
+    line-height: 1.5;
+}
+
+/* CUADRÍCULA DE SERVICIOS */
+
+#nosotros .qh-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* TARJETAS DE SERVICIOS */
+
+#nosotros .qh-service {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 84px;
+    padding: 13px 14px;
+
+    border: 1px solid rgba(139, 211, 206, .2);
+    border-radius: 12px;
+    background: rgba(139, 211, 206, .06);
+
+    color: #ffffff;
+    font-size: clamp(14px, 1.25vw, 18px);
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background .25s ease,
+                border-color .25s ease,
+                transform .25s ease;
+}
+
+/* Iconos de servicios */
+
+#nosotros .qh-service .ico {
+    width: 24px;
+    height: 24px;
+    color: #8bd3ce;
+}
+
+/* Movimiento al pasar el mouse */
+
+#nosotros .qh-service:hover {
+    background: rgba(139, 211, 206, .15);
+    border-color: #65b8aa;
+    transform: translateY(-2px);
+}
+
+#nosotros .qh-service:focus-visible {
+    outline: 2px solid #8bd3ce;
+    outline-offset: 3px;
+}
+
+/* ¿A QUIÉNES ACOMPAÑAMOS? */
+
+#nosotros .qh-audience-title {
+    margin: 20px 0 14px;
+
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #ffffff;
+}
+
+/* Cuadrícula de sectores */
+
+#nosotros .qh-audience {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 14px 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* Sector individual */
+
+#nosotros .qh-audience li {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+    min-width: 0;
+
+    font-size: clamp(13px, 1.15vw, 16px);
+    line-height: 1.4;
+    color: #b7d4de;
+
+    overflow-wrap: anywhere;
+}
+
+/* Iconos de sectores */
+
+#nosotros .qh-audience .ico {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    color: #8bd3ce;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    #nosotros .qh-audience {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+
+    #nosotros .timeline-row--que-hacemos .timeline-copy {
+        padding: 0;
+        text-align: left;
+    }
+
+    #nosotros .qh-service {
+        min-height: 88px;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #nosotros .qh-audience {
+        gap: 12px 8px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    #nosotros .qh-audience {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #nosotros .qh-service {
+        transition: none;
+    }
+
+    #nosotros .qh-service:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   AUMENTAR TAMAÑO DEL LOGO DE LA CABECERA
+========================================= */
+
+@media (min-width: 1021px) {
+
+    .site-header {
+        height: 105px;
+    }
+
+    .header-logo {
+        height: 96px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .hero {
+        margin-top: 105px;
+    }
+
+    html {
+        scroll-padding-top: 105px;
+    }
+
+}
+
+/* ==========================================
+   CARRUSEL DE SERVICIOS - OCUPASALUD
+========================================== */
+
+.services-section {
+    background: #f4f8f9;
+}
+
+/* Estructura principal del carrusel */
+
+.services-carousel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 16px;
+}
+
+.services-viewport {
+    overflow: hidden;
+    min-width: 0;
+    padding: 12px 4px 30px;
+    touch-action: pan-y pinch-zoom;
+}
+
+/* Fila horizontal de tarjetas */
+
+.services-carousel .services-grid {
+    --visible: 3;
+
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+}
+
+/* Tarjetas */
+
+.services-carousel .service-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5edef;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(10, 53, 69, 0.09);
+    transition: box-shadow 0.3s ease;
+}
+
+.services-carousel .service-card:hover {
+    transform: none;
+    box-shadow: 0 12px 24px rgba(10, 53, 69, 0.15);
+}
+
+/* Imagen superior */
+
+.services-carousel .service-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.services-carousel .service-image img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: cover !important;
+    transition: transform 0.5s ease;
+}
+
+.services-carousel .service-card:hover img {
+    transform: scale(1.04);
+}
+
+.services-carousel .service-num {
+    font-size: 42px;
+    bottom: 12px;
+    left: 16px;
+}
+
+/* Contenido de cada tarjeta */
+
+.services-carousel .service-body {
+    padding: 25px 23px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.services-carousel .service-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.services-carousel .circle-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.services-carousel .service-heading h3 {
+    font-size: clamp(18px, 1.5vw, 23px);
+    font-weight: 800;
+    line-height: 1.3;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0a3545;
+}
+
+/* Descripción */
+
+.services-carousel .service-body > p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #64747e;
+    min-height: 0;
+    margin: 14px 0 25px;
+}
+
+/* Botones alineados */
+
+.services-carousel .card-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.services-carousel .card-actions .btn {
+    background: #118bc0;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    min-height: 46px;
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.services-carousel .card-actions .btn:hover {
+    background: #0a3545;
+    transform: translateY(-2px);
+}
+
+/* Flechas laterales */
+
+.services-arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #dce8ea;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0a3545;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(10, 53, 69, 0.08);
+    transition: all 0.25s ease;
+}
+
+.services-arrow:hover {
+    background: #118bc0;
+    color: #ffffff;
+    border-color: #118bc0;
+}
+
+/* Control de movimiento automático */
+
+.services-carousel-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.services-autoplay {
+    background: transparent;
+    border: none;
+    color: #64747e;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+.services-autoplay:hover {
+    color: #118bc0;
+}
+
+.services-carousel button:focus-visible,
+.services-autoplay:focus-visible {
+    outline: 2px solid #118bc0;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 1020px) {
+
+    .services-carousel .services-grid {
+        --visible: 2;
+        gap: 20px;
+    }
+
+    .services-carousel .service-card {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .services-carousel {
+        gap: 10px;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .services-carousel {
+        grid-template-columns: 28px minmax(0, 1fr) 28px;
+        gap: 5px;
+    }
+
+    .services-carousel .services-grid {
+        --visible: 1;
+        gap: 16px;
+    }
+
+    .services-carousel .service-card {
+        flex-basis: 100%;
+        border-radius: 18px;
+    }
+
+    .services-arrow {
+        width: 28px;
+        height: 36px;
+        font-size: 25px;
+        border-radius: 12px;
+    }
+
+    .services-carousel .service-body {
+        padding: 22px 15px 25px;
+    }
+
+    .services-carousel .service-heading h3 {
+        font-size: 19px;
+        min-height: 0;
+    }
+
+    .services-carousel .service-body > p {
+        font-size: 14px;
+    }
+
+    .services-carousel .service-num {
+        font-size: 35px;
+    }
+
+    .services-carousel .card-actions .btn {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .services-carousel * {
+        transition: none !important;
+    }
 }

@@ -559,3 +559,393 @@ document.addEventListener('keydown', event => {
     }
 
 })();
+
+/* ==========================================
+   CARRUSEL INFINITO DE SERVICIOS
+   OCUPASALUD
+========================================== */
+
+(function () {
+
+    function iniciarCarruselServicios() {
+
+        const section = document.querySelector("#servicios");
+
+        if (!section || section.dataset.carouselReady) return;
+
+        const track = section.querySelector(".services-grid");
+
+        if (!track || track.children.length < 2) return;
+
+        section.dataset.carouselReady = "true";
+
+        /* Crear estructura del carrusel */
+
+        const carousel = document.createElement("div");
+        carousel.className = "services-carousel";
+
+        const viewport = document.createElement("div");
+        viewport.className = "services-viewport";
+
+        const prev = document.createElement("button");
+        prev.className = "services-arrow services-prev";
+        prev.type = "button";
+        prev.innerHTML = "&#8249;";
+        prev.setAttribute("aria-label", "Servicio anterior");
+
+        const next = document.createElement("button");
+        next.className = "services-arrow services-next";
+        next.type = "button";
+        next.innerHTML = "&#8250;";
+        next.setAttribute("aria-label", "Siguiente servicio");
+
+        track.parentNode.insertBefore(carousel, track);
+
+        carousel.appendChild(prev);
+        carousel.appendChild(viewport);
+        carousel.appendChild(next);
+
+        viewport.appendChild(track);
+
+        /* Control de movimiento automático */
+
+        const controls = document.createElement("div");
+        controls.className = "services-carousel-controls";
+
+        const auto = document.createElement("button");
+        auto.type = "button";
+        auto.className = "services-autoplay";
+
+        controls.appendChild(auto);
+        carousel.after(controls);
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        /* CONFIGURACIÓN */
+
+        const INTERVALO = 2000;
+        const DURACION = 400;
+
+        let movimiento = null;
+        let hover = false;
+        let tocando = false;
+        let pausado = reducedMotion.matches;
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        /* Calcular distancia entre tarjetas */
+
+        function calcularPaso() {
+
+            const tarjetas = track.children;
+
+            if (tarjetas.length < 2) return 0;
+
+            return tarjetas[1].getBoundingClientRect().left
+                - tarjetas[0].getBoundingClientRect().left;
+        }
+
+        /* Tarjetas visibles según tamaño de pantalla */
+
+        function cantidadVisible() {
+
+            return parseInt(
+                getComputedStyle(track)
+                    .getPropertyValue("--visible")
+            ) || 3;
+        }
+
+        function actualizarVisibilidad() {
+
+            const visibles = cantidadVisible();
+
+            Array.from(track.children).forEach((card, index) => {
+
+                card.inert = index >= visibles;
+
+                card.setAttribute(
+                    "aria-hidden",
+                    index >= visibles ? "true" : "false"
+                );
+
+            });
+        }
+
+        /* Finalizar movimiento sin saltos */
+
+        function finalizarMovimiento() {
+
+            if (!movimiento) return;
+
+            const actual = movimiento;
+            movimiento = null;
+
+            if (actual.direccion === 1) {
+
+                track.appendChild(track.firstElementChild);
+
+            }
+
+            actual.animacion.cancel();
+
+            actualizarVisibilidad();
+        }
+
+        /* Movimiento infinito */
+
+        function mover(direccion) {
+
+            if (movimiento) return;
+
+            if (track.children.length <= cantidadVisible()) return;
+
+            const paso = calcularPaso();
+
+            if (!paso) return;
+
+            const duracion = reducedMotion.matches
+                ? 0
+                : DURACION;
+
+            let animacion;
+
+            /* Avanzar hacia la izquierda */
+
+            if (direccion === 1) {
+
+                animacion = track.animate([
+
+                    {
+                        transform: "translate3d(0, 0, 0)"
+                    },
+
+                    {
+                        transform: `translate3d(-${paso}px, 0, 0)`
+                    }
+
+                ], {
+
+                    duration: duracion,
+                    easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+                    fill: "both"
+
+                });
+
+            } else {
+
+                /* Retroceder hacia la derecha */
+
+                track.prepend(track.lastElementChild);
+
+                animacion = track.animate([
+
+                    {
+                        transform: `translate3d(-${paso}px, 0, 0)`
+                    },
+
+                    {
+                        transform: "translate3d(0, 0, 0)"
+                    }
+
+                ], {
+
+                    duration: duracion,
+                    easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+                    fill: "both"
+
+                });
+
+            }
+
+            movimiento = {
+                animacion,
+                direccion
+            };
+
+            animacion.finished.then(() => {
+
+                if (movimiento?.animacion === animacion) {
+
+                    finalizarMovimiento();
+
+                }
+
+            }).catch(() => {});
+
+        }
+
+        /* Flechas manuales */
+
+        next.addEventListener("click", () => {
+
+            mover(1);
+
+        });
+
+        prev.addEventListener("click", () => {
+
+            mover(-1);
+
+        });
+
+        /* Pausar al colocar el mouse encima */
+
+        carousel.addEventListener("pointerenter", (event) => {
+
+            if (event.pointerType === "mouse") {
+
+                hover = true;
+
+            }
+
+        });
+
+        carousel.addEventListener("pointerleave", () => {
+
+            hover = false;
+
+        });
+
+        /* Deslizamiento táctil en celulares */
+
+        viewport.addEventListener("touchstart", (event) => {
+
+            if (event.touches.length !== 1) return;
+
+            tocando = true;
+
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", (event) => {
+
+            if (!tocando) return;
+
+            const diferenciaX =
+                touchStartX - event.changedTouches[0].clientX;
+
+            const diferenciaY =
+                touchStartY - event.changedTouches[0].clientY;
+
+            tocando = false;
+
+            if (
+                Math.abs(diferenciaX) > 45 &&
+                Math.abs(diferenciaX) > Math.abs(diferenciaY)
+            ) {
+
+                mover(diferenciaX > 0 ? 1 : -1);
+
+            }
+
+        }, { passive: true });
+
+        viewport.addEventListener("touchcancel", () => {
+
+            tocando = false;
+
+        });
+
+        /* Movimiento automático */
+
+        setInterval(() => {
+
+            const tieneFoco =
+                section.contains(document.activeElement);
+
+            if (
+                !pausado &&
+                !hover &&
+                !tocando &&
+                !movimiento &&
+                !document.hidden &&
+                !tieneFoco &&
+                !document.body.classList.contains("modal-open")
+            ) {
+
+                mover(1);
+
+            }
+
+        }, INTERVALO);
+
+        /* Mantener los enlaces originales del footer */
+
+        document.addEventListener("click", (event) => {
+
+            const enlace = event.target.closest(
+                'a[href^="#servicio-"]'
+            );
+
+            if (!enlace) return;
+
+            const tarjeta = document.getElementById(
+                enlace.getAttribute("href").substring(1)
+            );
+
+            if (!tarjeta || tarjeta.parentNode !== track) return;
+
+            finalizarMovimiento();
+
+            const posicion = Array.from(track.children)
+                .indexOf(tarjeta);
+
+            if (posicion >= cantidadVisible()) {
+
+                while (track.firstElementChild !== tarjeta) {
+
+                    track.appendChild(track.firstElementChild);
+
+                }
+
+            }
+
+            actualizarVisibilidad();
+
+        }, true);
+
+        /* Adaptación al cambiar tamaño de pantalla */
+
+        window.addEventListener("resize", () => {
+
+            finalizarMovimiento();
+            actualizarVisibilidad();
+
+        });
+
+        reducedMotion.addEventListener("change", (event) => {
+
+            if (event.matches) {
+
+                pausado = true;
+                finalizarMovimiento();
+                actualizarAuto();
+
+            }
+
+        });
+
+        actualizarVisibilidad();
+        actualizarAuto();
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarCarruselServicios
+        );
+
+    } else {
+
+        iniciarCarruselServicios();
+
+    }
+
+})();
