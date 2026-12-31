@@ -1353,3 +1353,665 @@ body.modal-open{overflow:hidden}
     }
 
 }
+
+/* =========================================
+   EFECTO HOVER - MISIÓN, VISIÓN Y COMPROMISO
+========================================= */
+
+.identity-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Fondo degradado */
+
+.identity-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        128deg,
+        #37b1d8 0%,
+        #1592c2 48%,
+        #62b7aa 100%
+    );
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Transición de textos e iconos */
+
+.identity-card .id-icon {
+    transition: 
+        background 0.4s ease,
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+.identity-card em {
+    transition: color 0.4s ease;
+}
+
+/* Al colocar el cursor encima */
+
+.identity-card:hover {
+    transform: translateY(-8px);
+    border-color: transparent;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+.identity-card:hover::before {
+    opacity: 1;
+}
+
+/* Icono blanco */
+
+.identity-card:hover .id-icon {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.17);
+    transform: scale(1.1);
+}
+
+/* Texto de descripción */
+
+.identity-card:hover em {
+    color: #e6f9fa;
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .identity-card,
+    .identity-card::before,
+    .identity-card .id-icon,
+    .identity-card em {
+        transition: none;
+    }
+
+    .identity-card:hover,
+    .identity-card:hover .id-icon {
+        transform: none;
+    }
+}
+
+/* =========================================
+   TAMAÑO DE ENCABEZADOS DE TODAS LAS SECCIONES
+========================================= */
+
+.eyebrow,
+.testimonios-eyebrow,
+.timeline-eyebrow,
+.profile-kicker,
+.care-showcase-label {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    line-height: 1.5;
+}
+
+/* Icono de ritmo cardíaco */
+
+.testimonios-eyebrow svg {
+    width: 38px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .eyebrow,
+    .testimonios-eyebrow,
+    .timeline-eyebrow,
+    .profile-kicker,
+    .care-showcase-label {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* Celulares */
+
+@media (max-width: 760px) {
+
+    .eyebrow,
+    .testimonios-eyebrow,
+    .timeline-eyebrow,
+    .profile-kicker,
+    .care-showcase-label {
+        font-size: 14px;
+        letter-spacing: 1.5px;
+    }
+
+    .testimonios-eyebrow svg {
+        width: 32px;
+        height: 20px;
+    }
+
+}
+/* OCUPASALUD · NOSOTROS
+   Añadir una sola vez al final de styles.css. */
+#nosotros {
+    --pulso: #7ae2ce;
+    --hielo: #d0e5ee;
+    --trazo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' fill='none'%3E%3Cpath d='M0 56H118Q128 56 133 48T149 48L157 56H177L187 67L199 9L212 89L223 46L231 56H249C263 56 262 35 277 35S294 56 308 56H400' stroke='%237ae2ce' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: clamp(76px, 8vw, 132px);
+    background:
+        radial-gradient(ellipse 60% 540px at 50% 0, #12607899, transparent),
+        radial-gradient(ellipse 50% 23% at 0 42%, #0e716555, transparent),
+        radial-gradient(ellipse 47% 20% at 100% 66%, #09639355, transparent),
+        linear-gradient(165deg, #093849, #062939 70%, #093c48);
+}
+
+/* Papel milimetrado que se desvanece detrás de la cabecera */
+#nosotros::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 540px;
+    z-index: -1;
+    background-image: linear-gradient(#a1f3ee0c 1px, transparent 1px),
+                      linear-gradient(90deg, #a1f3ee0c 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(black, transparent);
+    pointer-events: none;
+}
+
+#nosotros .about-intro {
+    margin-bottom: clamp(54px, 6vw, 96px);
+}
+
+#nosotros .about-intro .testimonios-eyebrow {
+    color: var(--pulso);
+    letter-spacing: .18em;
+}
+
+#nosotros .about-intro .section-heading {
+    max-width: none;
+    margin: 22px auto 0;
+    font-size: clamp(34px, 4.15vw, 66px);
+    line-height: 1.1;
+    text-wrap: balance;
+    color: var(--pulso);
+}
+
+#nosotros .about-intro .section-heading::first-line {
+    color: white;
+}
+
+#nosotros .about-intro > p {
+    max-width: 60ch;
+    margin-top: 24px;
+    color: var(--hielo);
+    font-size: clamp(17px, 1.45vw, 21px);
+    text-wrap: balance;
+}
+
+/* Recorrido y punto de lectura controlados por script.js */
+#nosotros .timeline::before {
+    background: #7ae2ce36;
+}
+
+#nosotros .timeline-progress {
+    background: linear-gradient(#329dc7, var(--pulso));
+    box-shadow: 0 0 12px #74eed64d;
+}
+
+#nosotros .timeline-dot {
+    background: #0b4051;
+    color: var(--pulso);
+    border: 1px solid #70ddcc80;
+    box-shadow: 0 0 0 6px #082f40;
+    font-variant-numeric: tabular-nums;
+}
+
+#nosotros .timeline-dot.is-reached {
+    color: #062f40;
+    background: #7ad5c8;
+}
+
+#nosotros .timeline-dot.is-active {
+    background: #a1f8e7;
+    box-shadow: 0 0 0 6px #0a3949, 0 0 0 7px #7ae2ce88, 0 0 34px #6fead566;
+}
+
+#nosotros .timeline-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--pulso);
+    font-size: clamp(14px, 1.15vw, 18px);
+    letter-spacing: .13em;
+}
+
+#nosotros .timeline-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+}
+
+#nosotros .timeline-copy h3 {
+    margin: 14px 0;
+    font-size: clamp(30px, 3vw, 48px);
+    line-height: 1.13;
+    transition: color .35s ease;
+}
+
+#nosotros .timeline-copy p {
+    color: var(--hielo);
+    font-size: clamp(17px, 1.4vw, 21px);
+    max-width: 45ch;
+    text-wrap: pretty;
+}
+
+#nosotros .timeline-copy.left p {
+    margin-left: auto;
+}
+
+#nosotros .timeline-media {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1.62;
+    box-shadow: 0 0 0 1px #d6ffff35, 0 20px 44px #001e2d66;
+    transition: box-shadow .4s ease;
+}
+
+#nosotros .timeline-media:has(video) {
+    aspect-ratio: 16 / 9;
+}
+
+#nosotros .timeline-row:has(.is-active) h3 {
+    color: #a1f8e7;
+}
+
+#nosotros .timeline-row:has(.is-active) .timeline-media {
+    box-shadow: 0 0 0 2px #7ae2ceb3, 0 0 0 9px #7ae2ce0f, 0 24px 54px #00162477;
+}
+
+/* Servicios y sectores */
+#nosotros .qh-services {
+    margin-top: 22px;
+    gap: 12px;
+}
+
+#nosotros .qh-service {
+    position: relative;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #b9f6ff16, #c3edff08);
+    border-color: #91dcd43d;
+    gap: 12px;
+    padding: 16px;
+}
+
+#nosotros .qh-service::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+                linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    color: var(--pulso);
+}
+
+#nosotros .qh-service:is(:hover, :focus-visible) {
+    border-color: var(--pulso);
+    background: #176070;
+}
+
+#nosotros .qh-service .ico,
+#nosotros .qh-audience .ico {
+    color: var(--pulso);
+}
+
+#nosotros .qh-audience-title {
+    margin-top: 26px;
+}
+
+#nosotros .qh-audience {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+}
+
+#nosotros .qh-audience li {
+    color: var(--hielo);
+    gap: 8px;
+}
+
+/* El recorrido termina en un electrocardiograma */
+#nosotros .identity-block {
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+}
+
+#nosotros .identity-block::before {
+    content: "";
+    display: block;
+    height: clamp(90px, 11vw, 152px);
+    background: var(--trazo) center / min(340px, 90%) auto no-repeat;
+}
+
+#nosotros .identity-card {
+    background: linear-gradient(145deg, #c2f8ff12, #7ae2ce06);
+    border-color: #9be5e333;
+    padding: clamp(22px, 2.3vw, 36px);
+}
+
+#nosotros .identity-card h3 {
+    margin: 22px 0 12px;
+    line-height: 1.2;
+    font-size: clamp(22px, 1.8vw, 28px);
+}
+
+#nosotros .identity-card em {
+    display: block;
+    color: var(--hielo);
+    font-size: clamp(16px, 1.2vw, 18px);
+    line-height: 1.65;
+    font-style: normal;
+}
+
+#nosotros .identity-card::before {
+    background: linear-gradient(128deg, #0e789a, #096689 50%, #13766f);
+}
+
+#nosotros .identity-card:hover em {
+    color: white;
+}
+
+@media (min-width: 761px) {
+    #nosotros .timeline-copy.left .timeline-eyebrow {
+        flex-direction: row-reverse;
+    }
+
+    #nosotros .timeline-row {
+        grid-template-columns: minmax(0, 1fr) clamp(66px, 7vw, 108px) minmax(0, 1fr);
+    }
+
+    #nosotros .timeline-copy {
+        min-width: 0;
+        padding: 18px 0;
+    }
+}
+
+@media (max-width: 960px) {
+    #nosotros .identity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #nosotros .identity-card {
+        min-height: 0;
+    }
+
+    #nosotros .qh-service {
+        padding: 12px;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 760px) {
+    #nosotros .about-intro .section-heading {
+        font-size: clamp(30px, 8vw, 44px);
+    }
+
+    #nosotros .timeline-row,
+    #nosotros .timeline-row.reverse {
+        padding-left: 60px;
+    }
+
+    #nosotros .timeline-copy.left p {
+        margin-left: 0;
+    }
+
+    #nosotros .timeline-dot {
+        top: 0;
+        width: 38px;
+        height: 38px;
+        left: 4px;
+    }
+
+    #nosotros .timeline-copy h3 {
+        font-size: clamp(26px, 6vw, 34px);
+    }
+
+    #nosotros .timeline-copy p {
+        font-size: 16px;
+    }
+
+    #nosotros .timeline-eyebrow::before {
+        width: 18px;
+    }
+
+    #nosotros .qh-audience {
+        gap: 12px 16px;
+    }
+
+    #nosotros .timeline-media {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    #nosotros .qh-services {
+        grid-template-columns: 1fr;
+    }
+
+    #nosotros .qh-service {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 62px;
+        padding-right: 36px;
+    }
+
+    #nosotros .qh-service::after {
+        top: calc(50% - 7px);
+        right: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #nosotros .timeline-media,
+    #nosotros .timeline-media img,
+    #nosotros .timeline-copy h3,
+    #nosotros .qh-service {
+        transition: none;
+    }
+
+    #nosotros .timeline-media:hover img,
+    #nosotros .qh-service:hover {
+        transform: none;
+    }
+}
+
+/* Alinear los iconos hacia la derecha */
+
+#nosotros .timeline-copy.left .qh-audience {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 18px 24px;
+}
+
+/* Celulares */
+
+@media (max-width: 760px) {
+    #nosotros .timeline-copy.left .qh-audience {
+        justify-content: flex-start;
+    }
+}
+
+/* =========================================
+   FOTOGRAFÍA INSTITUCIONAL - INICIO
+========================================= */
+
+.hero-foto-institucional {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+}
+
+/* =========================================
+   NOSOTROS - ¿A QUIÉNES ACOMPAÑAMOS?
+========================================= */
+
+#nosotros .timeline-copy.left .qh-audience {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 22px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Tarjetas */
+
+#nosotros .timeline-copy.left .qh-audience li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 12px;
+    min-height: 94px;
+    padding: 16px;
+
+    background: linear-gradient(
+        120deg,
+        #b9f6ff16,
+        #c3edff08
+    );
+
+    border: 1px solid #91dcd43d;
+    border-radius: 16px;
+
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+
+    cursor: default;
+    transform: none;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Iconos */
+
+#nosotros .timeline-copy.left .qh-audience li .ico {
+    width: 24px;
+    height: 24px;
+    color: #7ae2ce;
+
+    transition: color 0.3s ease;
+}
+
+/* Cambio de color al pasar el cursor */
+
+@media (hover: hover) {
+
+    #nosotros .timeline-copy.left .qh-audience li:hover {
+        background-color: #176070;
+        border-color: #7ae2ce;
+        color: #ffffff;
+        transform: none;
+    }
+
+    #nosotros .timeline-copy.left .qh-audience li:hover .ico {
+        color: #ffffff;
+    }
+
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 760px) {
+
+    #nosotros .timeline-copy.left .qh-audience {
+        gap: 10px;
+    }
+
+    #nosotros .timeline-copy.left .qh-audience li {
+        min-height: 88px;
+        padding: 12px;
+        font-size: 14px;
+        gap: 9px;
+    }
+
+    #nosotros .timeline-copy.left .qh-audience li .ico {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+/* Celulares pequeños */
+
+@media (max-width: 400px) {
+
+    #nosotros .timeline-copy.left .qh-audience {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   FOTOGRAFÍA PRINCIPAL DEL DOCTOR
+========================================= */
+
+.doctor-main-video .doctor-foto-principal {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: inherit;
+}
+
+/* Etiqueta de salud ocupacional */
+
+.care-showcase-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    line-height: 1.4;
+}
+
+/* Celulares */
+
+@media (max-width: 760px) {
+    .care-showcase-label {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        padding: 4px 10px;
+    }
+}
